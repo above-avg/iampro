@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  pipeline:
+    build: .
+    volumes:
+      - ./standardized_data:/app/standardized_data
+      - ./WiAR-master:/app/WiAR-master
+      - ./yongsen-SignFi-95ad664:/app/yongsen-SignFi-95ad664
+    environment:
+      - PYTHONUNBUFFERED=1
+
+  simulator:
+    build: .
+    command: ["python", "telemetry_simulator.py"]
+    ports:
+      - "5005:5005/udp"
+    volumes:
+      - ./standardized_data:/app/standardized_data
+    environment:
+      - PYTHONUNBUFFERED=1
+    depends_on:
+      - pipeline

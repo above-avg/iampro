@@ -1,0 +1,32 @@
+# Large raw data files - do not commit these (too large for Git)
+standardized_data/
+WiAR-master/data/*.rar
+WiAR-master/distance_factor_activity_data/**/*.xls
+WiAR-master/height_factor_activity_data/**/*.xls
+WiAR-master/**/*.dat
+yongsen-SignFi-95ad664/**/*.mat
+yongsen-SignFi-95ad664/videos/
+
+# Python artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+env/
+.env
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
